@@ -1,0 +1,30 @@
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    DATA_DIR: /data
+  volumes:
+    - knowledge:/data
+  restart: unless-stopped
+  init: true
+
+services:
+  web:
+    <<: *app
+    command: ["python", "-m", "app", "web", "--host", "0.0.0.0"]
+    ports:
+      - "${WEB_PUBLISH:-127.0.0.1:8000:8000}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  worker:
+    <<: *app
+    command: ["python", "-m", "app", "worker"]
+  bot:
+    <<: *app
+    command: ["python", "-m", "app", "bot"]
+
+volumes:
+  knowledge:

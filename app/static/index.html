@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Общая база знаний</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Общая база знаний"><span class="brand-icon">к</span>контекст<span class="brand-dot">.</span></a>
+    <div class="space-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <div class="nav-item"><span aria-hidden="true">▤</span> База знаний <span class="nav-dot"></span></div>
+    <div class="sidebar-bottom"><span class="pulse"></span> Одна база для всех<p>Добавляйте документы здесь.<br>Задавайте вопросы в Telegram.</p></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Рабочее пространство <span class="slash">/</span> <strong>Документы</strong></span><span class="shared"><span class="shared-icon">◎</span> Общий доступ</span></header>
+    <section class="content">
+      <div class="eyebrow">ЗНАНИЯ, КОТОРЫЕ ВСЕГДА ПОД РУКОЙ</div>
+      <div class="heading"><div><h1>База знаний</h1><p class="intro">Ваши документы — основа точных ответов в Telegram.</p></div><span class="page-icon" aria-hidden="true">▤</span></div>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Всего документов</span><strong id="total-count">0</strong><span class="stat-note">в общей базе</span></div>
+        <div class="stat"><span class="stat-label"><i class="dot green"></i> Активные</span><strong id="active-count">0</strong><span class="stat-note">доступны для ответов</span></div>
+        <div class="stat"><span class="stat-label"><i class="dot amber"></i> На обработке</span><strong id="processing-count">0</strong><span class="stat-note">скоро будут готовы</span></div>
+      </div>
+      <section class="upload-section" aria-labelledby="upload-title">
+        <div class="section-heading"><h2 id="upload-title">Добавить документы</h2><span id="limits">PDF, TXT, DOC, DOCX · до 25 МБ на файл</span></div>
+        <form id="upload-form">
+          <div id="drop-zone" class="drop-zone">
+            <div class="upload-icon" aria-hidden="true">↥</div>
+            <strong>Перетащите файлы сюда</strong>
+            <p>или выберите один или несколько документов</p>
+            <label class="button secondary" for="file-input">Выбрать файлы</label>
+            <input id="file-input" type="file" accept=".pdf,.txt,.doc,.docx" multiple class="visually-hidden">
+          </div>
+          <div id="selection" class="selection" aria-live="polite"></div>
+          <div id="upload-actions" class="upload-actions" hidden><span id="selection-count"></span><button id="upload-button" class="button primary" type="submit">Загрузить документы <span aria-hidden="true">↗</span></button></div>
+          <progress id="upload-progress" max="100" value="0" hidden aria-label="Прогресс загрузки"></progress>
+        </form>
+        <p class="upload-note"><span aria-hidden="true">ⓘ</span> После обработки документы автоматически станут доступны всем пользователям бота.</p>
+      </section>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section class="library" aria-labelledby="library-title">
+        <div class="section-heading library-heading"><h2 id="library-title">Документы <span id="library-count" class="count-badge">0</span></h2><span class="auto-update"><i class="dot green"></i> Обновляется автоматически</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Название документа</th><th>Добавлен</th><th>Статус</th><th>Активность</th><th><span class="visually-hidden">Действия</span></th></tr></thead><tbody id="documents"></tbody></table>
+          <div id="empty-state" class="empty-state"><span aria-hidden="true">▧</span><h3>Здесь появятся ваши документы</h3><p>Загрузите первый файл, чтобы бот мог отвечать на вопросы по нему.</p></div>
+        </div>
+        <p class="library-note">Отключённые документы сохраняются, но не участвуют в ответах. Изменения применяются для всех.</p>
+      </section>
+      <footer><span>Меньше поиска. Больше ответов.</span><span>База знаний ↗ Telegram</span></footer>
+    </section>
+  </main>
+</body>
+</html>

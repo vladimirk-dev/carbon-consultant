@@ -1,0 +1,2 @@
+[console_scripts]
+carbon-consultant = app.__main__:main

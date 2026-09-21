@@ -1,0 +1,12 @@
+fastapi<1,>=0.115
+uvicorn[standard]<1,>=0.34
+aiogram<4,>=3.20
+openai<3,>=2
+pydantic-settings<3,>=2.8
+python-multipart<1,>=0.0.20
+
+[dev]
+pytest<10,>=8
+pytest-asyncio<2,>=0.25
+httpx<1,>=0.28
+ruff<1,>=0.11
